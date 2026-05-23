@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Surf the Urge ~ Bex Davies Coaching</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --raspberry:#F2619C; --raspberry-dark:#c94d81; --lilac:#E7BEF8;
+  --blueberry:#93ABD9; --lemon:#EDE986; --lemon-dark:#c9c500;
+  --white:#FEFEFE; --dark:#1a1224; --text:#2a2040; --soft:#faf7ff; --mid:#f0e8fb;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:var(--dark);}
+body{font-family:'DM Sans',sans-serif;color:var(--text);}
+#app{width:100%;max-width:480px;height:100vh;margin:0 auto;background:var(--soft);display:flex;flex-direction:column;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,0.4);}
+.screen{display:none;flex-direction:column;height:100%;animation:screenIn 0.4s cubic-bezier(0.22,1,0.36,1);}
+.screen.active{display:flex;}
+@keyframes screenIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.brand-bar{background:var(--white);padding:16px 20px 14px;border-bottom:3px solid var(--lemon);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.brand-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:900;color:var(--raspberry);letter-spacing:-0.3px;}
+.brand-tag{font-size:10px;font-weight:500;color:var(--blueberry);letter-spacing:1.2px;text-transform:uppercase;margin-top:1px;}
+.back-btn{background:none;border:none;cursor:pointer;font-size:20px;color:var(--raspberry);padding:4px 8px;border-radius:8px;transition:background 0.2s;}
+.back-btn:hover{background:var(--mid);}
+.progress-rail{height:3px;background:var(--mid);flex-shrink:0;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--raspberry),var(--lilac));border-radius:0 3px 3px 0;transition:width 0.5s ease;}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px 32px;}
+.scroll::-webkit-scrollbar{display:none;}
+.hero-band{background:var(--raspberry);padding:32px 20px 28px;flex-shrink:0;position:relative;overflow:hidden;}
+.hero-band::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:var(--lemon);border-radius:50%;opacity:0.12;}
+.hero-band::after{content:'';position:absolute;bottom:-40px;left:-30px;width:160px;height:160px;background:var(--lilac);border-radius:50%;opacity:0.15;}
+.hero-wave{font-size:36px;display:block;margin-bottom:10px;position:relative;z-index:1;}
+.hero-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--white);line-height:1.1;margin-bottom:8px;position:relative;z-index:1;}
+.hero-title em{color:var(--lemon);font-style:normal;}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.55;position:relative;z-index:1;}
+.section-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blueberry);margin-bottom:14px;}
+.door{background:var(--white);border-radius:18px;padding:18px 16px;margin-bottom:12px;cursor:pointer;transition:all 0.22s ease;border:2px solid transparent;display:flex;align-items:flex-start;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,0.06);}
+.door:active{transform:scale(0.98);}
+.door.door-a{border-left:4px solid var(--raspberry);}
+.door.door-b{border-left:4px solid var(--blueberry);}
+.door.door-c{border-left:4px solid var(--lemon-dark);}
+.door:hover{box-shadow:0 6px 20px rgba(242,97,156,0.18);border-color:var(--raspberry);}
+.door-emoji{font-size:26px;flex-shrink:0;margin-top:2px;line-height:1;}
+.door-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.door-desc{font-size:12px;color:#888;line-height:1.5;}
+.breath-ring{width:160px;height:160px;border-radius:50%;background:var(--raspberry);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:56px;position:relative;animation:breathPulse 4s ease-in-out infinite;box-shadow:0 0 0 0 rgba(242,97,156,0.4);}
+@keyframes breathPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(242,97,156,0.35);}50%{transform:scale(1.1);box-shadow:0 0 0 24px rgba(242,97,156,0);}}
+.breath-ring.running{animation:none;}
+.breath-num{text-align:center;font-family:'Playfair Display',serif;font-size:52px;font-weight:900;color:var(--raspberry);min-height:64px;line-height:1.2;}
+.breath-label{text-align:center;font-size:14px;color:#888;min-height:20px;margin-bottom:8px;font-weight:500;}
+.box-container{width:200px;height:200px;margin:0 auto 20px;position:relative;}
+.box-svg{width:100%;height:100%;}
+.box-track{fill:none;stroke:#e8e0f0;stroke-width:6;}
+.box-progress{fill:none;stroke:var(--raspberry);stroke-width:6;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;transition:stroke-dashoffset 0.08s linear;}
+.box-dot{width:16px;height:16px;background:var(--raspberry);border-radius:50%;position:absolute;top:20px;left:100px;transform:translate(-50%,-50%);box-shadow:0 0 10px rgba(242,97,156,0.5);}
+.box-label{text-align:center;font-size:18px;font-weight:600;color:var(--raspberry);margin-bottom:4px;min-height:28px;}
+.box-count{text-align:center;font-size:14px;color:#aaa;margin-bottom:20px;}
+.chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px;}
+.chip{background:var(--white);border:2px solid #e8e0f0;border-radius:14px;padding:13px 10px;cursor:pointer;transition:all 0.18s ease;text-align:center;font-size:12px;font-weight:500;color:var(--text);line-height:1.35;}
+.chip-em{display:block;font-size:20px;margin-bottom:5px;}
+.chip:active{transform:scale(0.96);}
+.chip.selected{background:var(--raspberry);color:var(--white);border-color:var(--raspberry);}
+.chip:not(.selected):hover{border-color:var(--raspberry);background:#fff5fa;}
+.trans-card{background:linear-gradient(135deg,var(--lilac) 0%,#d4a8f5 100%);border-radius:20px;padding:20px 18px;margin-bottom:16px;}
+.trans-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.5);color:#5a2d82;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:10px;}
+.trans-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.35;}
+.trans-body{font-size:13px;color:#3d2a5c;line-height:1.7;}
+.trans-feelings{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.feeling-tag{background:rgba(255,255,255,0.55);color:#5a2d82;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;}
+.trans-needs{background:rgba(255,255,255,0.4);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:13px;color:#2a1a40;line-height:1.65;font-weight:500;}
+.honest-card{background:var(--lemon);border-radius:18px;padding:18px 16px;margin-bottom:16px;}
+.honest-card h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.3;}
+.honest-card p{font-size:13px;color:#4a4000;line-height:1.7;}
+.alt-card{background:var(--white);border-radius:16px;padding:16px 14px;margin-bottom:9px;cursor:pointer;transition:all 0.2s ease;border:2px solid transparent;display:flex;align-items:flex-start;gap:11px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.alt-card:active{transform:scale(0.98);}
+.alt-card.selected{background:var(--raspberry);border-color:var(--raspberry);}
+.alt-card.selected .alt-title{color:var(--white);}
+.alt-card.selected .alt-desc{color:rgba(255,255,255,0.85);}
+.alt-card.selected .alt-tag{background:rgba(255,255,255,0.2);color:var(--white);}
+.alt-icon{font-size:24px;flex-shrink:0;margin-top:2px;}
+.alt-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-bottom:5px;}
+.tag-p{background:#fce4ec;color:#c2185b;}
+.tag-m{background:#e3f2fd;color:#1565c0;}
+.tag-c{background:#f3e5f5;color:#6a1b9a;}
+.alt-title{font-weight:600;font-size:13px;color:var(--text);margin-bottom:3px;line-height:1.4;}
+.alt-desc{font-size:12px;color:#777;line-height:1.55;}
+.no-one{background:#f5f0ff;border-radius:12px;padding:12px 14px;margin-top:8px;font-size:12px;color:#5a4080;line-height:1.6;border-left:3px solid var(--blueberry);}
+.win-band{background:linear-gradient(150deg,var(--raspberry) 0%,#9b3475 100%);padding:36px 20px 28px;text-align:center;flex-shrink:0;position:relative;overflow:hidden;}
+.win-band::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:var(--lemon);border-radius:50%;opacity:0.1;}
+.win-emoji{font-size:48px;display:block;margin-bottom:10px;position:relative;z-index:1;}
+.win-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--white);line-height:1.2;margin-bottom:8px;position:relative;z-index:1;}
+.win-sub{font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;position:relative;z-index:1;}
+.journal-entry{background:var(--white);border-radius:14px;padding:14px;margin-bottom:9px;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.je-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.je-type{font-size:12px;font-weight:700;color:var(--raspberry);}
+.je-date{font-size:10px;color:#bbb;}
+.je-emotions{margin-bottom:7px;}
+.je-emotion-tag{display:inline-block;font-size:10px;background:#f0e8ff;color:#7a4fa0;padding:2px 8px;border-radius:20px;margin-right:4px;margin-bottom:3px;}
+.je-text{font-size:13px;color:var(--text);line-height:1.6;font-style:italic;}
+.share-prompt{background:var(--lilac);border-radius:16px;padding:18px 16px;margin-top:16px;text-align:center;display:none;}
+.share-prompt h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:5px;}
+.share-prompt p{font-size:13px;color:#5a3080;line-height:1.5;margin-bottom:14px;}
+.spiral-card{background:var(--dark);border-radius:18px;padding:20px 16px;margin-bottom:16px;}
+.spiral-card h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--lemon);margin-bottom:8px;}
+.spiral-card p{font-size:13px;color:rgba(255,255,255,0.82);line-height:1.7;}
+.forward-card{background:var(--blueberry);border-radius:18px;padding:20px 16px;margin-bottom:16px;}
+.forward-card h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--white);margin-bottom:8px;}
+.forward-card p{font-size:13px;color:rgba(255,255,255,0.88);line-height:1.7;}
+.btn{width:100%;padding:17px 20px;border-radius:14px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;transition:all 0.2s ease;margin-bottom:9px;letter-spacing:0.1px;}
+.btn:active{transform:scale(0.98);}
+.btn-primary{background:var(--raspberry);color:var(--white);box-shadow:0 4px 14px rgba(242,97,156,0.3);}
+.btn-primary:hover{background:var(--raspberry-dark);}
+.btn-primary:disabled{opacity:0.4;pointer-events:none;}
+.btn-lemon{background:var(--lemon);color:var(--text);}
+.btn-lemon:hover{background:var(--lemon-dark);color:var(--white);}
+.btn-outline{background:transparent;color:var(--raspberry);border:2px solid var(--raspberry);}
+.btn-ghost{background:transparent;color:#aaa;font-size:13px;text-decoration:underline;padding:10px;box-shadow:none;margin-bottom:4px;}
+.reflect-box{width:100%;background:var(--white);border:2px solid #e8e0f0;border-radius:14px;padding:14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);resize:none;outline:none;transition:border-color 0.2s;line-height:1.6;margin-bottom:14px;}
+.reflect-box:focus{border-color:var(--raspberry);}
+.reflect-box::placeholder{color:#ccc;}
+.q-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:5px;}
+.q-sub{font-size:13px;color:#888;line-height:1.6;margin-bottom:20px;}
+.q-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;}
+.divider{height:1px;background:#f0e8ff;margin:18px 0;}
+.voice-chip{background:var(--white);border-radius:14px;padding:15px 14px;margin-bottom:8px;cursor:pointer;border:2px solid transparent;display:flex;align-items:center;gap:11px;transition:all 0.2s ease;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
+.voice-chip:active{transform:scale(0.98);}
+.voice-chip.selected{border-color:var(--raspberry);background:#fff5fa;}
+.voice-chip-em{font-size:22px;flex-shrink:0;}
+.voice-chip-text{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;animation:fadeIn 0.25s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-sheet{background:var(--white);border-radius:24px 24px 0 0;padding:24px 20px 40px;width:100%;max-width:480px;animation:slideUp 0.32s cubic-bezier(0.22,1,0.36,1);}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.modal-handle{width:36px;height:4px;background:#ddd;border-radius:4px;margin:0 auto 18px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:5px;}
+.modal-sub{font-size:13px;color:#888;margin-bottom:16px;line-height:1.5;}
+.audio-opt{background:var(--soft);border-radius:14px;padding:14px;margin-bottom:9px;cursor:pointer;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;transition:background 0.2s;}
+.audio-opt:hover{background:var(--mid);}
+.audio-opt-icon{width:42px;height:42px;background:var(--raspberry);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.audio-opt-label{font-weight:600;font-size:13px;margin-bottom:2px;}
+.audio-opt-dur{font-size:11px;color:#aaa;}
+.body-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.body-chip{background:var(--white);border:2px solid #e8e0f0;border-radius:20px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.18s;}
+.body-chip.selected{background:var(--raspberry);color:var(--white);border-color:var(--raspberry);}
+.mt8{margin-top:8px;} .mt16{margin-top:16px;} .mb16{margin-bottom:16px;} .center{text-align:center;}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="screen active" id="s-entry">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div></div>
+  <div class="hero-band">
+    <span class="hero-wave">🌊</span>
+    <h1 class="hero-title">Surf the <em>Urge</em></h1>
+    <p class="hero-sub">Something's going on. You're here, which already means you're paying attention. Let's figure out what this is actually about.</p>
+  </div>
+  <div class="progress-rail"><div class="progress-fill" style="width:5%"></div></div>
+  <div class="scroll">
+    <div class="section-label">Where are you right now?</div>
+    <div class="door door-a" onclick="go('s-pause','a')"><div class="door-emoji">🙋🏻‍♀️</div><div><div class="door-title">Why am I about to raid the cupboards?</div><div class="door-desc">You can feel something building. You haven't eaten yet. Let's slow this down.</div></div></div>
+    <div class="door door-b" onclick="go('s-conflict','b')"><div class="door-emoji">🙋🏽‍♀️</div><div><div class="door-title">I want to eat but I don't want to want to eat</div><div class="door-desc">Part of you wants to stop. Part of you is already heading to the kitchen. Let's work with that gap.</div></div></div>
+    <div class="door door-c" onclick="go('s-aftermath','c')"><div class="door-emoji">🙋🏾‍♀️</div><div><div class="door-title">I've already eaten and I don't know why</div><div class="door-desc">It happened. You're here. That matters. Let's understand it instead of spiralling over it.</div></div></div>
+    <div class="divider"></div>
+    <div class="door" onclick="showJournal()" style="border-left:4px solid #c8b8e8"><div class="door-emoji">📓</div><div><div class="door-title">My reflections</div><div class="door-desc">See what you've written and learned over time.</div></div></div>
+  </div>
+</div>
+
+<div class="screen" id="s-pause">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-entry')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:18%"></div></div>
+  <div class="scroll">
+    <div class="breath-ring" id="breath-ring">🌬️</div>
+    <p class="q-title center">Before anything else — just stop.</p>
+    <p class="q-sub center" style="margin-bottom:16px">The urge feels urgent right now. It isn't going anywhere in the next ten seconds. Neither are you.<br><br>Three breaths. Watch the number.</p>
+    <div class="breath-num" id="breath-num">3</div>
+    <div class="breath-label" id="breath-label">tap start when you're ready</div>
+    <button class="btn btn-primary" id="breath-btn" onclick="startBreath3()">Start breathing</button>
+    <button class="btn btn-ghost" id="breath-skip" onclick="go('s-emotion')" style="display:none">Skip to next</button>
+    <div class="divider"></div>
+    <p style="font-size:12px;color:#aaa;text-align:center;margin-bottom:12px">Need a longer breathing session?</p>
+    <button class="btn btn-outline" onclick="go('s-boxbreath')">Try box breathing ~ 4 mins</button>
+  </div>
+</div>
+
+<div class="screen" id="s-boxbreath">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-pause')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:22%"></div></div>
+  <div class="scroll">
+    <p class="q-title center" style="margin-bottom:6px">Box Breathing</p>
+    <p class="q-sub center" style="margin-bottom:20px">4 counts in ~ hold ~ out ~ hold. Follow the dot around the box. This directly calms your nervous system.</p>
+    <div class="box-container">
+      <svg class="box-svg" viewBox="0 0 200 200">
+        <rect class="box-track" x="20" y="20" width="160" height="160" rx="16"/>
+        <rect class="box-progress" id="box-prog" x="20" y="20" width="160" height="160" rx="16"/>
+      </svg>
+      <div class="box-dot" id="box-dot"></div>
+    </div>
+    <div class="box-label" id="box-phase-label">Ready</div>
+    <div class="box-count" id="box-round-label">Round 1 of 4</div>
+    <button class="btn btn-primary" id="box-btn" onclick="startBox()">Start box breathing</button>
+    <button class="btn btn-ghost" id="box-done-btn" style="display:none" onclick="go('s-emotion')">I'm ready ~ continue</button>
+  </div>
+</div>
+
+<div class="screen" id="s-emotion">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-pause')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:35%"></div></div>
+  <div class="scroll">
+    <p class="q-title">What's actually going on right now?</p>
+    <p class="q-sub">Pick what feels closest. More than one is fine — real life is messy like that.</p>
+    <div class="chip-grid">
+      <div class="chip" onclick="toggleChip(this,'nightmare')"><span class="chip-em">😤</span>I've had an absolute nightmare of a day</div>
+      <div class="chip" onclick="toggleChip(this,'wound')"><span class="chip-em">😬</span>I'm wound up and can't switch off</div>
+      <div class="chip" onclick="toggleChip(this,'angry')"><span class="chip-em">😠</span>Someone's pissed me off</div>
+      <div class="chip" onclick="toggleChip(this,'bored')"><span class="chip-em">😶</span>I'm bored out of my mind</div>
+      <div class="chip" onclick="toggleChip(this,'tired')"><span class="chip-em">😴</span>I'm tired and I just can't be arsed</div>
+      <div class="chip" onclick="toggleChip(this,'shit')"><span class="chip-em">😔</span>I feel a bit shit about myself today</div>
+      <div class="chip" onclick="toggleChip(this,'lonely')"><span class="chip-em">🫙</span>I feel lonely or flat</div>
+      <div class="chip" onclick="toggleChip(this,'hormones')"><span class="chip-em">🌙</span>It's that time of the month and I want everything</div>
+      <div class="chip" onclick="toggleChip(this,'unknown')"><span class="chip-em">🤷🏻‍♀️</span>I don't even know — I just want to eat</div>
+      <div class="chip" onclick="toggleChip(this,'spinning')"><span class="chip-em">🌀</span>My head won't stop spinning</div>
+    </div>
+    <button class="btn btn-primary" id="emotion-btn" disabled onclick="buildInsight()">Show me what this is about</button>
+  </div>
+</div>
+
+<div class="screen" id="s-unknown">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-emotion')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:38%"></div></div>
+  <div class="scroll">
+    <div class="trans-card" style="background:linear-gradient(135deg,#e8d5ff,#d4b0f5)">
+      <div class="trans-badge">💡 That's okay</div>
+      <div class="trans-title">Not knowing what you feel is actually very common.</div>
+      <div class="trans-body">It doesn't mean nothing is there. It usually means quite a lot is there. Let's find it gently.</div>
+    </div>
+    <p class="q-label">What happened in the last couple of hours?</p>
+    <textarea class="reflect-box" rows="2" placeholder="Even something small..." id="unknown-q1"></textarea>
+    <p class="q-label">Where are you feeling it in your body right now?</p>
+    <div class="body-grid">
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Tight chest</div>
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Heavy shoulders</div>
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Knotted stomach</div>
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Clenched jaw</div>
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Restless legs</div>
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Headache</div>
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Can't sit still</div>
+      <div class="body-chip" onclick="this.classList.toggle('selected')">Just numb</div>
+    </div>
+    <p class="q-label">How long has this been building?</p>
+    <div style="display:flex;gap:8px;margin-bottom:20px">
+      <div class="body-chip" onclick="document.querySelectorAll('.dur-chip').forEach(c=>c.classList.remove('selected'));this.classList.add('selected')" class="dur-chip">Just started</div>
+      <div class="body-chip" onclick="document.querySelectorAll('.dur-chip').forEach(c=>c.classList.remove('selected'));this.classList.add('selected')" class="dur-chip">Built all day</div>
+      <div class="body-chip" onclick="document.querySelectorAll('.dur-chip').forEach(c=>c.classList.remove('selected'));this.classList.add('selected')" class="dur-chip">Been there a while</div>
+    </div>
+    <button class="btn btn-primary" onclick="buildUnknownInsight()">Show me what might be going on</button>
+  </div>
+</div>
+
+<div class="screen" id="s-insight">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-emotion')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:55%"></div></div>
+  <div class="scroll">
+    <div id="trans-content"></div>
+    <div class="honest-card">
+      <h3>Be honest with yourself for a second.</h3>
+      <p>Is food actually going to sort this out? Or are you going to eat it, feel better for about four minutes, and then feel worse than you did before — about the original thing AND about the food?<br><br>The urge feels urgent. It will pass. Every craving peaks and falls like a wave — research shows most fade within 20 minutes if you don't feed them. You can do 20 minutes.</p>
+    </div>
+    <button class="btn btn-primary" onclick="buildAlts()">I'm ready to try something else 💪🏽</button>
+    <button class="btn btn-ghost" onclick="go('s-aftermath')">I'm going to eat anyway — but I'll come back after</button>
+  </div>
+</div>
+
+<div class="screen" id="s-alts">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-insight')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:72%"></div></div>
+  <div class="scroll">
+    <p class="q-title">Right. What are you actually going to do right now?</p>
+    <p class="q-sub">Pick one. Actually do it. This is where the work happens.</p>
+    <div id="alts-list"></div>
+    <button class="btn btn-primary" id="commit-btn" disabled onclick="go('s-win')">I'm doing this one 🙋🏿‍♀️</button>
+  </div>
+</div>
+
+<div class="screen" id="s-win">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div></div>
+  <div class="win-band"><span class="win-emoji">🌊</span><h2 class="win-title">You chose differently.<br>That's the work.</h2><p class="win-sub">It might not feel like much right now. But this is exactly how the pattern changes — one decision at a time.</p></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:88%"></div></div>
+  <div class="scroll">
+    <p class="q-title">One thing before you go.</p>
+    <p class="q-sub">Not optional. This is where the real learning lives.</p>
+    <textarea class="reflect-box" rows="4" id="win-reflect" placeholder="What did you learn about yourself in this moment? Even two words is fine."></textarea>
+    <button class="btn btn-lemon" id="win-save-btn" onclick="saveEntry('surfed','win-reflect','win-share','win-save-btn')">Save this ✓</button>
+    <div class="share-prompt" id="win-share"><h3>Want to share this with Bex in your check-in?</h3><p>So she can celebrate this with you 🎉</p><button class="btn btn-primary" onclick="shareWithBex('win-reflect')">Yes — send to Bex 💌</button><button class="btn btn-ghost" onclick="go('s-done')">Keep it private</button></div>
+  </div>
+</div>
+
+<div class="screen" id="s-conflict">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-entry')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:18%"></div></div>
+  <div class="scroll">
+    <div class="honest-card" style="background:var(--blueberry)"><h3 style="color:var(--white)">That voice pulling you toward the kitchen?</h3><p style="color:rgba(255,255,255,0.9)">That's not hunger. That's a habit your brain has been running for years. It's not stronger than you — it's just louder right now. The fact that you're here means part of you already knows that.</p></div>
+    <p class="q-title">What's the loudest voice in your head right now?</p>
+    <p class="q-sub" style="margin-bottom:16px">Pick the one that sounds most familiar.</p>
+    <div id="voice-chips">
+      <div class="voice-chip" onclick="selectVoice(this,'deserve')"><span class="voice-chip-em">😤</span><span class="voice-chip-text">"I've had a shit day, I deserve this"</span></div>
+      <div class="voice-chip" onclick="selectVoice(this,'ruined')"><span class="voice-chip-em">😔</span><span class="voice-chip-text">"I've already ruined today anyway"</span></div>
+      <div class="voice-chip" onclick="selectVoice(this,'control')"><span class="voice-chip-em">😰</span><span class="voice-chip-text">"It's in the cupboard, I can't stop thinking about it"</span></div>
+      <div class="voice-chip" onclick="selectVoice(this,'justonce')"><span class="voice-chip-em">🙄</span><span class="voice-chip-text">"It's just this once, it won't matter"</span></div>
+      <div class="voice-chip" onclick="selectVoice(this,'numb')"><span class="voice-chip-em">😶</span><span class="voice-chip-text">"I just want to switch my brain off"</span></div>
+    </div>
+    <button class="btn btn-primary mt16" id="conflict-btn" disabled onclick="go('s-conflict-resp')">Show me what's really going on 🙋🏻‍♀️</button>
+  </div>
+</div>
+
+<div class="screen" id="s-conflict-resp">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-conflict')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:50%"></div></div>
+  <div class="scroll">
+    <div id="conflict-insight"></div>
+    <p class="q-title">Here's what you're going to do.</p>
+    <p class="q-sub">Not maybe. Pick one and actually do it.</p>
+    <div id="conflict-alts"></div>
+    <button class="btn btn-primary" onclick="go('s-win')">I'm doing this 💪🏾</button>
+  </div>
+</div>
+
+<div class="screen" id="s-aftermath">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-entry')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:18%"></div></div>
+  <div class="scroll">
+    <div class="spiral-card"><h3>Stop the spiral. Right now.</h3><p>Before your brain goes into full "I've ruined everything" mode — stop. One moment does not define your whole journey. You came here. That's not nothing. Let's figure out what was actually going on.</p></div>
+    <p class="q-title">What were you feeling before it happened?</p>
+    <p class="q-sub">Be honest. No one's judging you here — but you can't change what you won't look at.</p>
+    <div class="chip-grid">
+      <div class="chip" onclick="toggleAfterChip(this,'nightmare')"><span class="chip-em">😤</span>Stressed or overwhelmed</div>
+      <div class="chip" onclick="toggleAfterChip(this,'angry')"><span class="chip-em">😠</span>Angry or frustrated</div>
+      <div class="chip" onclick="toggleAfterChip(this,'bored')"><span class="chip-em">😶</span>Bored or restless</div>
+      <div class="chip" onclick="toggleAfterChip(this,'tired')"><span class="chip-em">😴</span>Exhausted and empty</div>
+      <div class="chip" onclick="toggleAfterChip(this,'shit')"><span class="chip-em">😔</span>Low or down on myself</div>
+      <div class="chip" onclick="toggleAfterChip(this,'lonely')"><span class="chip-em">🫙</span>Lonely or disconnected</div>
+      <div class="chip" onclick="toggleAfterChip(this,'hormones')"><span class="chip-em">🌙</span>Hormonal ~ that time of month</div>
+      <div class="chip" onclick="toggleAfterChip(this,'unknown')"><span class="chip-em">🤷🏾‍♀️</span>Honestly no idea</div>
+    </div>
+    <button class="btn btn-primary" id="aftermath-btn" disabled onclick="buildAftermathInsight()">Let's understand this</button>
+  </div>
+</div>
+
+<div class="screen" id="s-aftermath-insight">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div><button class="back-btn" onclick="go('s-aftermath')">←</button></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:55%"></div></div>
+  <div class="scroll">
+    <div id="aftermath-trans"></div>
+    <p class="q-title">Two honest questions.</p>
+    <p class="q-sub">Write something. Even if it's messy.</p>
+    <p class="q-label">What were you actually looking for in that moment?</p>
+    <textarea class="reflect-box" rows="3" id="aftermath-need" placeholder="What need were you trying to meet?"></textarea>
+    <p class="q-label">Did it give you that?</p>
+    <textarea class="reflect-box" rows="3" id="aftermath-gave" placeholder="And if it didn't — what would have actually helped?"></textarea>
+    <button class="btn btn-primary" onclick="go('s-forward')">I'm ready to move forward</button>
+  </div>
+</div>
+
+<div class="screen" id="s-forward">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div></div>
+  <div class="progress-rail"><div class="progress-fill" style="width:80%"></div></div>
+  <div class="scroll">
+    <div class="forward-card"><h3>That's done. Here's what matters now.</h3><p>You can't undo the last ten minutes. What you can do is decide what happens next. One moment doesn't define your progress — but what you do with it does.<br><br>This is not a f*** it moment. This is a figure it out moment.</p></div>
+    <p class="q-title">What will you do differently next time?</p>
+    <p class="q-sub">Not a vague plan. An actual answer. This one's yours to keep.</p>
+    <textarea class="reflect-box" rows="4" id="forward-reflect" placeholder="Next time I feel like this, I'm going to..."></textarea>
+    <button class="btn btn-lemon" id="forward-save-btn" onclick="saveEntry('aftermath','forward-reflect','forward-share','forward-save-btn')">Save this 💪🏽</button>
+    <div class="share-prompt" id="forward-share"><h3>Want to share this with Bex in your check-in?</h3><p>So she can celebrate this with you 🎉</p><button class="btn btn-primary" onclick="shareWithBex('forward-reflect')">Yes — send to Bex 💌</button><button class="btn btn-ghost" onclick="go('s-done')">Keep it private</button></div>
+  </div>
+</div>
+
+<div class="screen" id="s-done">
+  <div class="brand-bar"><div><div class="brand-name">Bex Davies Coaching</div><div class="brand-tag">Nourished body ~ mind ~ soul ~ life</div></div></div>
+  <div class="win-band" style="background:linear-gradient(150deg,#5a3080 0%,var(--blueberry) 100%);padding:28px 20px 22px">
+    <span class="win-emoji" style="font-size:40px">🌊</span>
+    <h2 class="win-title" style="font-size:22px">You rode the wave.</h2>
+    <p class="win-sub">Every time you do this, your brain builds a stronger pathway. Keep going.</p>
+  </div>
+  <div class="progress-rail"><div class="progress-fill" style="width:100%"></div></div>
+  <div class="scroll">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="section-label" style="margin-bottom:0">Your reflections</div>
+      <span id="entry-count" style="font-size:11px;color:#bbb"></span>
+    </div>
+    <div id="journal-list"></div>
+    <div class="divider"></div>
+    <button class="btn btn-lemon" onclick="go('s-entry')">Use the tool again</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="audio-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Bex's Voice Sessions 🎙️</div>
+    <p class="modal-sub">Short sessions recorded just for these moments — straight from Bex to you.</p>
+    <a class="audio-opt" href="YOUR_BREATHWORK_LINK" target="_blank"><div class="audio-opt-icon">🌬️</div><div><div class="audio-opt-label">Breathwork ~ Wind Down</div><div class="audio-opt-dur">~3 mins ~ for when you're wound up and can't switch off</div></div></a>
+    <a class="audio-opt" href="YOUR_TAPPING_LINK" target="_blank"><div class="audio-opt-icon">✋🏽</div><div><div class="audio-opt-label">Tapping Session</div><div class="audio-opt-dur">~5 mins ~ for anxiety, overwhelm and stress</div></div></a>
+    <a class="audio-opt" href="YOUR_TALK_LINK" target="_blank"><div class="audio-opt-icon">💬</div><div><div class="audio-opt-label">Come Back to Yourself</div><div class="audio-opt-dur">~2 mins ~ for after a tough moment, when you need to reset</div></div></a>
+    <a class="audio-opt" href="YOUR_PERIOD_LINK" target="_blank"><div class="audio-opt-icon">🌙</div><div><div class="audio-opt-label">Hormones & Cravings ~ It's Real</div><div class="audio-opt-dur">~2 mins ~ for that time of month when everything feels harder</div></div></a>
+    <button class="btn btn-outline mt8" onclick="closeAudio()">Not right now</button>
+  </div>
+</div>
+<script>
+let currentDoor='a',selectedEmotions=[],selectedAfterEmotions=[],selectedVoice='',currentEntry={},breathTimer=null,boxTimer=null,usedCards={};
+
+function go(id,door){
+  if(door)currentDoor=door;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const el=document.getElementById(id);
+  if(el){const sc=el.querySelector('.scroll');if(sc)sc.scrollTop=0;}
+  if(id==='s-done')loadJournal();
+  ['win-share','forward-share'].forEach(sid=>{const e=document.getElementById(sid);if(e)e.style.display='none';});
+  const wb=document.getElementById('win-save-btn');if(wb)wb.style.display='block';
+  const fb=document.getElementById('forward-save-btn');if(fb)fb.style.display='block';
+}
+
+function startBreath3(){
+  if(breathTimer)clearInterval(breathTimer);
+  const btn=document.getElementById('breath-btn'),numEl=document.getElementById('breath-num'),labelEl=document.getElementById('breath-label'),ring=document.getElementById('breath-ring');
+  btn.disabled=true;btn.style.opacity='0.5';ring.classList.add('running');
+  let count=3,phase='in',pt=0;const dur={in:4,hold:2,out:4};
+  numEl.textContent=count;labelEl.textContent='breathe in slowly...';
+  breathTimer=setInterval(()=>{
+    pt++;
+    if(pt>=dur[phase]){
+      pt=0;
+      if(phase==='in'){phase='hold';labelEl.textContent='hold...';}
+      else if(phase==='hold'){phase='out';labelEl.textContent='breathe out slowly...';}
+      else{
+        count--;
+        if(count<=0){clearInterval(breathTimer);ring.classList.remove('running');numEl.textContent='✓';labelEl.textContent="Good. Now let's figure out what's going on.";btn.textContent="I'm ready";btn.style.opacity='1';btn.disabled=false;btn.onclick=()=>go('s-emotion');document.getElementById('breath-skip').style.display='block';return;}
+        phase='in';numEl.textContent=count;labelEl.textContent='breathe in slowly...';
+      }
+    }
+  },1000);
+}
+
+function startBox(){
+  if(boxTimer)clearInterval(boxTimer);
+  document.getElementById('box-btn').style.display='none';
+  const phL=document.getElementById('box-phase-label'),rnL=document.getElementById('box-round-label'),dot=document.getElementById('box-dot'),prog=document.getElementById('box-prog');
+  const phases=['Breathe in','Hold','Breathe out','Hold'],phaseTicks=[40,40,40,40],totalRounds=4,perim=640,sideLen=160,off=20;
+  let round=1,globalTick=0,totalPerRound=160;
+  function getPos(frac){const p=frac*perim;if(p<=sideLen)return{x:off+p,y:off};else if(p<=2*sideLen)return{x:off+sideLen,y:off+(p-sideLen)};else if(p<=3*sideLen)return{x:off+sideLen-(p-2*sideLen),y:off+sideLen};else return{x:off,y:off+sideLen-(p-3*sideLen)};}
+  phL.textContent=phases[0];rnL.textContent=`Round 1 of ${totalRounds}`;
+  boxTimer=setInterval(()=>{
+    globalTick++;
+    const rt=globalTick%totalPerRound||totalPerRound;
+    let acc=0,pi=0;
+    for(let i=0;i<phaseTicks.length;i++){acc+=phaseTicks[i];if(rt<=acc){pi=i;break;}}
+    const ps=phaseTicks.slice(0,pi).reduce((a,b)=>a+b,0);
+    const pp=(rt-ps)/phaseTicks[pi];
+    const perimFrac=(pi*(perim/4)+pp*(perim/4))/perim;
+    const pos=getPos(perimFrac);
+    dot.style.left=pos.x+'px';dot.style.top=pos.y+'px';dot.style.transform='translate(-50%,-50%)';
+    prog.style.strokeDashoffset=perim-(perimFrac*perim);
+    phL.textContent=phases[pi];
+    const cd=Math.ceil((phaseTicks[pi]-(rt-ps))/10);
+    rnL.textContent=`Round ${round} of ${totalRounds} ~ ${cd}`;
+    if(globalTick%totalPerRound===0){round++;if(round>totalRounds){clearInterval(boxTimer);phL.textContent='Done ✓';rnL.textContent='Well done. Your nervous system thanks you.';prog.style.strokeDashoffset=0;document.getElementById('box-done-btn').style.display='block';}}
+  },100);
+}
+
+function toggleChip(el,emotion){
+  el.classList.toggle('selected');
+  selectedEmotions=el.classList.contains('selected')?[...selectedEmotions,emotion]:selectedEmotions.filter(e=>e!==emotion);
+  document.getElementById('emotion-btn').disabled=selectedEmotions.length===0;
+}
+function toggleAfterChip(el,emotion){
+  el.classList.toggle('selected');
+  selectedAfterEmotions=el.classList.contains('selected')?[...selectedAfterEmotions,emotion]:selectedAfterEmotions.filter(e=>e!==emotion);
+  document.getElementById('aftermath-btn').disabled=selectedAfterEmotions.length===0;
+}
+
+const cardBank={
+nightmare:[
+  {title:"You've been giving out all day and your body is still buzzing from it.",feelings:["Drained","Resentful","Wound up","Completely empty"],needs:"It hasn't had anywhere to land yet. What it actually needs is somewhere to decompress — not something to eat. Give yourself 20 minutes. The wave will peak and fall. It always does."},
+  {title:"You've been in output mode all day. The tank is empty and your body is scanning for the fastest way to refill it.",feelings:["Exhausted","Flat","Resentful","Desperate for something that's yours"],needs:"Food feels like a reward. But it doesn't actually refill you. Rest, movement, or even five minutes of genuine quiet will. The urge will pass within 20 minutes if you let it."},
+  {title:"Your stress response has been running all day and it never got to finish.",feelings:["Tense","Irritable","Wired","Strangely sad"],needs:"You managed everything, kept going, held it together — but your body never got to release what it built up. It needs to complete the cycle. Movement, getting things out of your head, or genuine stillness. Not food. The craving will peak and pass within 20 minutes."},
+  {title:"Your brain has learned that this is what happens after a difficult day.",feelings:["Automatic","Already halfway there before you decided"],needs:"It's not hunger. It's a habit that's been running so long it feels like hunger. One different choice tonight is all this is. Sit with the urge for 20 minutes. It will pass."},
+  {title:"Will food change anything that happened today?",feelings:["Powerless","Frustrated","Like you just need one thing to go right"],needs:"The difficult conversation, the thing that went wrong — all of it will still be exactly where you left it after you eat. What you actually need is one small act of genuine care. The urge will peak and fall within 20 minutes."},
+  {title:"Your body has been in demand mode all day and hasn't had a clear signal that it's allowed to stop.",feelings:["Restless","A bit numb","Like you need something to mark the end of the day"],needs:"Food has become the off switch. What actually needs to change is the signal, not the switch. A walk, a shower, ten minutes of nothing. The craving will peak and pass. Give it 20 minutes."},
+  {title:"Something today didn't go the way you needed it to.",feelings:["Let down","Overlooked","Tired of managing everything","Quietly sad"],needs:"Unmet needs create an ache that looks for relief in the most available place. Naming what today actually took from you is more useful than eating over it. The urge will pass in 20 minutes."},
+  {title:"You've been here before. And you already know eating didn't fix it last time either.",feelings:["A bit defeated","Tired of going through this again"],needs:"That's not a criticism. That's important information. One different choice tonight. Not perfection — just one interruption to a pattern that isn't serving you. Twenty minutes. The wave will pass."}
+],
+wound:[
+  {title:"You've gone from busy to still without any bridge in between.",feelings:["Irritable","On edge","Like your skin doesn't fit","Needing something you can't name"],needs:"Your body doesn't know how to make that shift on its own. What it needs is a deliberate gear change — something that signals the demanding part is over. Movement, breathwork, getting everything onto paper. Twenty minutes and the craving will fall."},
+  {title:"The buzzing, restless feeling is your nervous system still in gear when you need it in neutral.",feelings:["Wired","Slightly anxious","Too much energy nowhere to put it","Exhausted but unable to rest"],needs:"Cold water on your face, ten minutes of movement, or slow deliberate breathing will address this more effectively than food ever will. Sit with it. Twenty minutes. It will pass."},
+  {title:"Your brain has linked this time and this place with eating.",feelings:["Automatic","Already reaching before you've made a decision"],needs:"The urge is partly habit, not just feeling. What it needs is a new association for this time of day. It takes repetition to build. This is one of those moments. Twenty minutes and the craving will crest and fall."},
+  {title:"Where are you holding this feeling in your body right now?",feelings:["Tense","Trapped","Like you need to do something but nothing feels right"],needs:"Tight shoulders? Clenched jaw? Food doesn't release physical tension. What releases it is physical intervention — stretch it, shake it, breathe through it. The craving will peak within 20 minutes and then start to fall."},
+  {title:"Have you had a single moment today that was just for you?",feelings:["Like you've been running on obligation all day","Like you deserve something that's yours"],needs:"If not, that's what this feeling is pointing at. And food can be that sometimes — but right now the urge is bigger than enjoyment. It's relief-seeking. Give yourself 20 minutes first."},
+  {title:"Most of us were never taught how to move from a demanding day to genuine rest.",feelings:["Like this is just who you are","Like this is how evenings go"],needs:"Food became the bridge because it was available and it worked briefly. What it needs is a new bridge — one that works without the cost. The craving will pass in 20 minutes. Build something better in its place."},
+  {title:"The wound-up feeling is not just in your head. It's in your body.",feelings:["Scattered","Unable to focus","In ten places at once"],needs:"Food gives the body something to do, which temporarily quiets the restlessness. But the restlessness comes back. What it needs is to narrow your attention to one small physical act. Twenty minutes. The craving will pass."},
+  {title:"Is it food you want, or is it relief? Is it the biscuit, or is it permission to stop?",feelings:["Like you've earned this","Like you deserve something at the end of a hard day"],needs:"You're allowed to just stop. You don't have to eat to earn rest. Twenty minutes with the urge first. Then decide."}
+],
+angry:[
+  {title:"Anger is not the problem. Anger is information.",feelings:["Furious","Disrespected","Unheard","Like you want to do something with this energy"],needs:"It's your brain registering that something felt wrong or unfair — and that registration is correct. Eating turns it inward and adds guilt on top. Movement, expression, or getting it out of your head will do far more. Twenty minutes. The wave will pass."},
+  {title:"Anger almost always means a boundary was crossed.",feelings:["Furious","Let down","Like you've swallowed something that won't stay down"],needs:"Something happened that didn't match what you needed or deserved. Your self-respect is working correctly. Expression is what it needs — not necessarily to the person, just out of you. Write the message you won't send. Twenty minutes. The craving will pass."},
+  {title:"Anger creates physical charge in your body. It genuinely wants to move.",feelings:["Physically tense","Restless","Like you want to do something forceful"],needs:"Food gives your hands and mouth something to do with that charge, which is why it briefly feels satisfying. But vigorous movement discharges it far better. Walk fast, do something physical. Twenty minutes and the craving will peak and fall."},
+  {title:"Underneath almost every burst of anger there is an unmet need.",feelings:["Like no one sees how much you're carrying","Like something keeps happening you have no power over"],needs:"To feel respected. To be heard. To have things be fair. Naming what was actually violated is more powerful than eating over it. The urge will pass in 20 minutes."},
+  {title:"When you eat over anger, who are you actually protecting?",feelings:["Like it's easier to eat than deal with it","Like swallowing it is less painful than the alternative"],needs:"Usually the person or situation that caused the feeling. The anger gets turned inward against yourself instead of going where it belongs. You deserve a more honest response than a trip to the kitchen. Twenty minutes first."},
+  {title:"Every time anger gets eaten over, two things happen.",feelings:["Like this happens a lot","Like you always end up here when someone upsets you"],needs:"The original situation stays unaddressed. And you add guilt to an already difficult feeling. What it needs is a new response — one that honours it rather than suppresses it. Even writing it down is more honest than food. Twenty minutes."},
+  {title:"What specifically happened? What precisely felt wrong?",feelings:["Certain something genuinely wasn't okay — you're probably right"],needs:"What would have needed to be different for this feeling not to be here? Get curious about the anger instead of acting on the craving. The answer is useful. The craving will peak and pass in 20 minutes."},
+  {title:"You'll wake up tomorrow and whatever happened today will still be exactly as it was.",feelings:["Like you don't care right now","Like future-you can deal with it"],needs:"But how you feel about tonight will be different depending on what you choose right now. One choice that future-you will respect. Twenty minutes. The wave crests and falls. It always does."}
+],
+bored:[
+  {title:"When you're bored your brain's feel-good chemicals are low and it's scanning for the fastest hit.",feelings:["Restless","Under-occupied","Like the evening is sitting there with nothing in it"],needs:"Food — especially sweet or salty — is the most available option. But what it's pointing at is not hunger. It's your brain wanting to feel something. Twenty minutes with the urge. If you give it something else to engage with, the food craving will fall away."},
+  {title:"For a lot of women, food has become the activity rather than something alongside an activity.",feelings:["Like this is just what evenings look like","Like there's nothing else to do"],needs:"The evening has been structured around food without realising it. What it needs is something deliberately designed into the evening that you actually look forward to. Tonight, sit with the boredom for 20 minutes. The craving will peak and pass."},
+  {title:"Your brain had a thought about food. That thought triggered appetite. The appetite feels like hunger. It's not.",feelings:["Like you genuinely need it","Like the thought won't go quiet until you act on it"],needs:"This is called food noise and it's incredibly common. What it needs is 20 minutes of not acting on it. Research shows cravings peak and fall like a wave. If you don't feed the thought, it loses its grip."},
+  {title:"Not what's easy. Not what's in the kitchen. What would you actually enjoy doing tonight if food wasn't the answer?",feelings:["Like you don't even know anymore","Like you've lost touch with what you actually like"],needs:"What it needs is something that creates a small sense of aliveness — something engaging, something with your hands, something that gives you a genuine hit of pleasure. The craving will pass in 20 minutes."},
+  {title:"Sometimes what feels like boredom is avoidance.",feelings:["A low-level discomfort that's easier to call boredom than to name properly"],needs:"A task you don't want to do. A thought you don't want to have. What it needs is 20 minutes of sitting with it and seeing what surfaces. Real boredom will still be there. If it shifts, it was never just boredom."},
+  {title:"Boredom often shows up physically as a fidgety, can't-settle energy.",feelings:["Unable to settle anywhere","Moving from room to room looking for something"],needs:"Food occupies the hands and mouth, which is why it temporarily relieves the restlessness. What it actually needs is physical engagement — something that gives your hands and body something to do. Twenty minutes and the craving will pass."},
+  {title:"Your brain is capable of far more than it's currently being asked to do and it's telling you that.",feelings:["Flat","Under-stimulated","Vaguely dissatisfied without knowing why"],needs:"The pull toward food is your brain trying to create stimulation through sensation because it's not getting it elsewhere. Twenty minutes with the urge first. Then ask yourself honestly whether you're hungry or still just bored."},
+  {title:"For a lot of women, evenings have become a place where they wait rather than a place where they do anything.",feelings:["Like evenings just happen to you rather than something you choose"],needs:"Food fills the waiting. But the waiting is the real problem. What it needs is intention — even one small thing each evening that's genuinely yours. Tonight, sit with the craving for 20 minutes. It will pass."}
+],
+tired:[
+  {title:"When you're genuinely tired, the part of your brain that makes good decisions is the first thing to go.",feelings:["Beyond caring","No energy to make a different choice","Just want something easy"],needs:"It's not weakness. It's biology. A depleted brain defaults to its most automatic behaviour. What it actually needs is actual rest — not a sugar spike that will crash. Ten minutes of doing nothing will recover you more than anything in that kitchen. Twenty minutes and the craving will pass."},
+  {title:"Tiredness and genuine hunger can feel almost identical.",feelings:["Genuinely depleted","Like your body needs something"],needs:"If you haven't eaten properly today, there might be real hunger underneath this — and that's worth taking seriously. Have a glass of water and wait ten minutes. If it's hunger, eat something nourishing. If the craving is still just a craving, sit with it. Twenty minutes. It will pass."},
+  {title:"Eating when you're tired — especially comfort food — tends to make the tiredness heavier, not lighter.",feelings:["Like you need a reward","Like you've earned something at the end of a hard day"],needs:"It gives a brief spike and then a crash, and you end up more depleted than before. What it needs is genuine reward — rest, warmth, quiet. Something that actually replenishes you. Twenty minutes with the craving first. It will crest and fall."},
+  {title:"Your days are consistently taking more than they're giving back.",feelings:["Like this is just life","Like everyone feels like this","Like there's no other way"],needs:"That's a sustainability problem, not a willpower problem. What it needs is something put back in — not food, but genuine recovery. Even ten minutes of actual nothing. Twenty minutes and the craving will pass. But bring this to your next check-in with Bex."},
+  {title:"Food is physical comfort when nothing else feels available.",feelings:["Like you've been holding everything together all day and nobody noticed"],needs:"The tiredness is real and the need for comfort is real. But genuine comfort is warmth, quiet, something that feels like care. A bath. A hot drink. Ten minutes of actual stillness. The craving will pass in 20 minutes. You deserve actual care, not just the sensation of it."},
+  {title:"Your body has learned that tiredness leads to eating.",feelings:["Already halfway through something before you realised you started"],needs:"The trigger fires automatically now. What it needs is an interruption to the automatic loop — just enough of a pause to make a choice. That pause is right now. Twenty minutes. The wave will pass."},
+  {title:"You don't have to make a good decision right now. You just have to make one small one.",feelings:["Overwhelmed by even that","Like the bar is too high right now"],needs:"Not eat for the next 20 minutes. Sit down somewhere that isn't the kitchen. Put your phone down. Give yourself permission to do nothing. The craving will peak and pass. That's all you have to do right now."},
+  {title:"You do deserve something. But what you deserve is to feel good tomorrow morning.",feelings:["Like future-you is not your problem right now"],needs:"To wake up without the guilt. To have made one choice tonight that your future self is proud of. Just 20 minutes between the urge and the action. That's it. The wave crests. It always falls."}
+],
+shit:[
+  {title:"When your self-worth dips, your brain looks for comfort — and this loop almost always makes things worse.",feelings:["Not good enough","Critical of yourself","Like you've been picking yourself apart all day"],needs:"The cruel irony is that eating in response to feeling bad about yourself almost always makes you feel worse afterwards. What it needs is something that actually addresses the feeling, not something that adds another layer to it. Twenty minutes. The wave will pass."},
+  {title:"Something triggered this. It rarely comes from nowhere.",feelings:["Like the evidence is stacking up against you","Can't think of a single thing to counter it"],needs:"A comment. A comparison. Something you saw. The feeling is a response to a specific trigger, not an objective truth about who you are. Naming what triggered this is more useful than eating over it. Twenty minutes and the craving will pass."},
+  {title:"Will eating actually do anything for this feeling?",feelings:["Like you don't care right now","Like you'll deal with the guilt later"],needs:"It will quiet it for about four minutes. Then the feeling comes back, and now there's guilt sitting on top of it too. What it needs is one choice that your future self will feel good about. Not perfection — just this one choice, right now. Twenty minutes."},
+  {title:"Eating in response to body image distress doesn't change how you look.",feelings:["Like you can't win","Like nothing makes a difference","Like why bother"],needs:"It tends to make the spiral worse because it adds shame to the original feeling. What it needs is something that makes you feel like yourself again — beyond this moment. Twenty minutes. This feeling is temporary even when it doesn't feel like it."},
+  {title:"Your brain is looking for connection, warmth, and evidence that you're okay.",feelings:["Alone in this","Like no one really sees how hard you're being on yourself"],needs:"Food provides the sensation of those things briefly. But it can't actually deliver them. What it needs is genuine connection — with someone who sees you properly, or even just with yourself. What would you say to your best friend right now? Twenty minutes. Say that to yourself instead."},
+  {title:"Your brain is in negativity mode and it's very good at finding evidence for the story it's telling.",feelings:["Like this time it's different","Like this time the criticism is actually accurate"],needs:"This is not truth. This is a brain in a particular state, gathering data that confirms what it already believes. What it needs is counter-evidence — real things you've done, handled, survived. You have that evidence. Your brain just isn't looking at it right now. Twenty minutes."},
+  {title:"You've been through this loop before. The eating happens, the relief happens, the guilt happens.",feelings:["Like you're going to do it anyway","Like knowing doesn't help"],needs:"And then you feel worse about yourself than when you started. You know this. What it needs is just the gap — 20 minutes between the urge and the action. Inside that gap, something shifts. Not always. But often enough."},
+  {title:"One bad day, one bad moment, one hard feeling does not define your progress.",feelings:["Like that's easy to say and hard to believe right now"],needs:"It's one data point in a much longer story. The version of you who is here, using this tool, trying to understand rather than just react — that's who you actually are. What it needs is just 20 minutes. Not to fix everything. Just to not act on the urge right now. That's enough."}
+],
+lonely:[
+  {title:"Loneliness is a genuine ache — and food is a physical comfort when emotional comfort isn't available.",feelings:["Disconnected","Invisible","Like the evening stretches ahead with nothing warm in it"],needs:"That makes complete sense. But food can't meet the need underneath. Only connection can. Even a small amount. A voice note, a text, a walk somewhere other people exist. The craving will pass in 20 minutes. But eating over the loneliness leaves the loneliness exactly where it was."},
+  {title:"Flatness — that low, grey, can't-quite-feel-anything state — is different from sadness.",feelings:["Going through the motions","Like nothing sounds good but you want something anyway"],needs:"It often comes from being disconnected from yourself or others for too long. Food temporarily creates sensation in the flatness. But sensation is not the same as feeling better. What it needs is a small act of engagement — something that creates a sense of aliveness. Twenty minutes. Sit with it."},
+  {title:"Maybe there genuinely is no one. Maybe you don't want to be a burden. All of that is real.",feelings:["Like even the suggestion of reaching out makes you feel more alone"],needs:"What it needs in this moment is something that reconnects you to yourself — something that reminds you of who you are when you're not in this feeling. Not food. Something that belongs to you. Twenty minutes with the craving first. It will pass."},
+  {title:"Food and connection are deeply linked in the brain — eating together is one of the oldest human bonding rituals.",feelings:["Like eating is at least something, at least it's warm"],needs:"So when you eat alone in response to loneliness, your brain is partly reaching for the connection it associates with food. Even small contact addresses the need more directly than food. Twenty minutes. The craving will pass."},
+  {title:"What would make this evening feel less flat? Not food — what else?",feelings:["Like you genuinely don't know anymore","Like you've lost touch with what fills you up"],needs:"What it needs is that question answered — not tonight necessarily, but soon. Bring it to your check-in with Bex. Tonight, sit with the craving for 20 minutes. It will crest and fall."},
+  {title:"Write it down instead of eating over it.",feelings:["Like no one gets it","Like explaining would take more energy than you have"],needs:"What you're actually feeling. What you wish someone knew. What you needed today that didn't happen. Writing it down makes the feeling real and witnessed, even if only by you. That's something food can't do. Twenty minutes. The wave will pass."},
+  {title:"Tonight's urge to eat is not really about tonight.",feelings:["Like this is bigger than a craving","Like you're tired in a way this tool can't touch"],needs:"The flatness is a signal that something bigger needs attention — connection, purpose, rest, something genuinely yours. What it needs is a proper conversation — with Bex, with someone you trust, with yourself on paper. Tonight, 20 minutes. But don't let it stop there."},
+  {title:"You reached for something other than automatic. You paused. That is the work.",feelings:["Like it's not enough","Like the tool can't fix how you actually feel"],needs:"What it needs is just the next 20 minutes. Not to fix everything. Just to not act on the urge right now. One wave at a time. That's how this changes."}
+],
+hormones:[
+  {title:"This is not weakness. This is not lack of willpower. This is your hormones doing something very specific.",feelings:["Like you want everything","Like your usual strategies aren't working","Like your willpower has disappeared"],needs:"In the days before your period, serotonin drops. Your brain genuinely craves carbohydrates because they give it a temporary serotonin boost. This is physiological, not a character flaw. What it needs is a response that works with your body — warmth, rest, gentle movement. The urge will peak and pass within 20 minutes."},
+  {title:"Pre-menstrual shifts make your stress response more sensitive.",feelings:["More fragile than usual","Tearful","Easily tipped over","Overwhelmed by everything"],needs:"Things that would normally be manageable feel bigger right now. Your nervous system is running hotter than usual. What it needs is extra gentleness — not extra food. Your body is working hard. Give it warmth, rest, and kindness. Twenty minutes. The craving will pass."},
+  {title:"A craving is a signal, not an order.",feelings:["Like your body is working against you","Like you can't trust yourself in this window"],needs:"Your body is communicating a need — usually for serotonin, comfort, or warmth. You can respond to that need without acting on every craving. The signal is real. The specific food it's pointing at is negotiable. Twenty minutes first. Then choose how to respond to what your body actually needs."},
+  {title:"Your cycle is predictable. Which means this window is predictable.",feelings:["Tired of going through this every cycle","Like nothing ever changes"],needs:"Which means you can plan for it differently rather than arriving here every month and fighting the same battle from scratch. What it needs is a different plan for this specific window — one to build with Bex. Tonight, twenty minutes. But bring this to your next check-in."},
+  {title:"That restless wanting that doesn't quite settle even when you eat — your brain is seeking serotonin that food can't fully replace.",feelings:["Eating and still wanting more","Like the craving doesn't go away even when you act on it"],needs:"Movement, light, connection, warmth address the serotonin dip better than food in this window — even when they feel less immediately compelling. Twenty minutes. Sit with it."},
+  {title:"This is not the moment to white-knuckle. This is the moment to work smarter.",feelings:["Like you're fighting on too many fronts at once"],needs:"Lower your exposure to triggers. Get things out of the house that you know will be hard. Give yourself permission to rest more than usual. What it needs is to reduce the friction, not increase the willpower. Twenty minutes with the craving. Then make one small smart decision about your environment."},
+  {title:"The self-criticism that comes in this window is amplified. The negative thoughts feel more true. They're not.",feelings:["Like you're failing","Like nothing is working","Like you always end up here"],needs:"They're just louder. What it needs is to be heard and then set aside. Write it down. Acknowledge it. Then remember that this window passes. It always passes. Twenty minutes. The wave will fall."},
+  {title:"This is one of the hardest windows of the month for most women. The fact that you paused is not nothing.",feelings:["Like the pause isn't enough","Like you're going to give in anyway"],needs:"What it needs is just twenty more minutes. That's all. The craving will crest and fall like every wave before it. You've done this before. You can do it again."}
+],
+unknown:[
+  {title:"Not being able to name what you're feeling is incredibly common — and it's not nothing.",feelings:["A vague unsettled restlessness","A low background discomfort","A pull that doesn't have a name"],needs:"It usually means quite a lot is present, none of which has been fully processed. The urge to eat is your body's way of saying something needs attention. You don't have to know exactly what. Just slow down enough not to act automatically. Sit with it for 20 minutes. It often becomes clearer on its own."},
+  {title:"When you can't access the feeling through your mind, try your body.",feelings:["Something physical you haven't paid attention to yet"],needs:"Where are you holding tension right now? Tight chest? Heavy shoulders? Knotted stomach? Your body often knows what's going on before your mind can articulate it. Place your hand on wherever the tension is. Take three slow breaths. See if something surfaces. The craving will pass in 20 minutes whether or not you figure it out."},
+  {title:"Is this feeling actually in your stomach — a real emptiness? Or is it more in your head — a restlessness that doesn't quite have a location?",feelings:["Like it's definitely real","Like it would go away if you just ate something"],needs:"Real hunger builds gradually and accepts most foods. Emotional hunger arrives quickly and wants something specific. Which one is this? You probably already know. Twenty minutes. If it's real hunger it will still be there. If it's not, it will have passed."},
+  {title:"Think back. What happened in the last couple of hours?",feelings:["Like nothing specific happened","Like it's just a general wanting"],needs:"Even something small, something that seemed insignificant. Emotional urges often have a specific trigger that happened earlier than you realise. The craving will pass in 20 minutes. But understanding the trigger means you learn something for next time."},
+  {title:"Sometimes the urge to eat isn't connected to an emotion at all. Your brain had a thought about food — and that thought generated appetite.",feelings:["Like the thought won't go quiet until you act on it"],needs:"This is called food noise. It's especially common in the evenings. What it needs is 20 minutes of not acting on it. Food noise peaks and fades like every other craving. If you don't feed the thought, it loses its grip."},
+  {title:"You don't have to figure out exactly what's going on in order to choose differently right now.",feelings:["Like you need to understand it before you can do anything about it"],needs:"You just have to slow down enough to make a choice. Not knowing what the feeling is doesn't mean you have to act on it. Sit with the not-knowing for 20 minutes. Understanding often comes after you step back from the edge of the urge, not while you're standing on it."},
+  {title:"Your brain has been conditioned to want food in this context — the same time, the same spot, the same sequence of events.",feelings:["Like it just happens","Like you don't even decide, you just end up there"],needs:"The urge fires automatically because the context triggers it. What it needs is a context change — move to a different room, go outside briefly, do something different in this time slot. Change the environment and the urge often loses half its power immediately. Twenty minutes."},
+  {title:"You don't have to understand it. You don't have to fix it. You just have to not act on it for the next 20 minutes.",feelings:["Like that's harder than it sounds"],needs:"Uncomfortable feelings that are not acted on do not grow forever — they peak and fall like a wave. Every time you sit with one and let it pass, the next one is slightly easier to sit with. That's the work. That's how this changes."}
+],
+spinning:[
+  {title:"Your brain is trying to hold too many things at once and it is exhausting.",feelings:["Overwhelmed","Unable to focus","In ten places at once and none of them are here"],needs:"Food does temporarily interrupt the spin. But when you finish eating, every single thought is still exactly where you left it. What it needs is to get it out of your head — a brain dump, a voice note to yourself, everything out onto paper. That gives your brain permission to let go. Twenty minutes. The craving will pass."},
+  {title:"Your brain doesn't trust you to let things go. So it keeps all of them active simultaneously, just in case.",feelings:["Like you can't rest","Like if you stop, everything will fall apart"],needs:"The eating gives it something else to focus on briefly. But the load is still there. What it needs is permission to put things down — even temporarily. Write it all out. Every single thing. Your brain will relax its grip once it knows nothing is being lost. Twenty minutes. The craving will fall away."},
+  {title:"Food is your brain's attempt to do something in a moment where the real problem feels unactable.",feelings:["Helpless","Anxious","Like the worry is on a loop you can't turn off"],needs:"It's looking for agency. Eating feels like doing something. But it's not doing anything about the actual situation. What it needs is one small thing you actually have control over — however small. Identify it. Do it. That act of agency will do more for the spinning than anything in that kitchen. Twenty minutes."},
+  {title:"When your brain is overwhelmed it sometimes fixates on food as a simpler problem to solve.",feelings:["Like food is at least a concrete thing you can do something about"],needs:"'Should I eat this?' is easier to hold than everything else that's spinning. What it needs is to name what's actually spinning. What's the loudest thought in there right now? Pull that one out and put it somewhere. Often the rest of the spin quiets considerably. Twenty minutes. The craving will pass."},
+  {title:"Ten minutes of writing everything in your head down produces a disproportionate amount of calm.",feelings:["Like even that sounds like too much effort right now"],needs:"Not because it solves anything. Because your brain can stop managing it once it's on paper. Set a timer for ten minutes. Write everything — messy, unorganised, whatever comes. Twenty minutes and the craving will pass. The spin will ease once your brain has somewhere to put it all."},
+  {title:"The spin tends to arrive when everything that was pushed down during the day comes up at once.",feelings:["Like evenings are the hardest part of the day","Like as soon as you stop, it all arrives"],needs:"What it needs is an earlier outlet — something during the day that processes the load before it builds to spinning. That's a bigger change worth talking to Bex about. Tonight, twenty minutes. The craving will pass."},
+  {title:"Not every spinning thought needs to be solved. Some just need to be acknowledged and set aside.",feelings:["Like if you stop managing it all, something bad will happen"],needs:"What it needs is permission — to not solve it all tonight. Write it down so it's not lost. Then step away from it. Twenty minutes. The craving will pass. Nothing needs to be solved in the next twenty minutes except this one urge."},
+  {title:"You paused. You're here, reading this, instead of in the kitchen. That gap between urge and action is exactly where change lives.",feelings:["Like the pause isn't enough","Like you're going to give in eventually anyway"],needs:"What it needs is just twenty more minutes. Not forever. Not perfect. Just the next twenty minutes. The wave will crest and fall. It always does. And every time you sit with it instead of feeding it, the next one is slightly smaller."}
+]};
+
+function getCard(emotion){
+  const bank=cardBank[emotion]||cardBank.unknown;
+  if(!usedCards[emotion])usedCards[emotion]=[];
+  const available=bank.map((_,i)=>i).filter(i=>!usedCards[emotion].includes(i));
+  const pool=available.length>0?available:bank.map((_,i)=>i);
+  const idx=pool[Math.floor(Math.random()*pool.length)];
+  if(usedCards[emotion].length>=bank.length-1)usedCards[emotion]=[idx];
+  else usedCards[emotion].push(idx);
+  return bank[idx];
+}
+
+function getPrimary(emotions){
+  const order=['nightmare','wound','angry','shit','lonely','spinning','hormones','tired','bored','unknown'];
+  for(let p of order){if(emotions.includes(p))return p;}
+  return emotions[0]||'unknown';
+}
+
+function renderTrans(card){
+  return`<div class="trans-card"><div class="trans-badge">💡 What's going on</div><div class="trans-title">${card.title}</div><div class="trans-feelings">${card.feelings.map(f=>`<span class="feeling-tag">${f}</span>`).join('')}</div><div class="trans-needs">${card.needs}</div></div>`;
+}
+
+function buildInsight(){
+  const primary=getPrimary(selectedEmotions);
+  if(primary==='unknown'&&selectedEmotions.length===1){go('s-unknown');return;}
+  document.getElementById('trans-content').innerHTML=renderTrans(getCard(primary));
+  go('s-insight');
+}
+function buildUnknownInsight(){document.getElementById('trans-content').innerHTML=renderTrans(getCard('unknown'));go('s-insight');}
+function buildAftermathInsight(){document.getElementById('aftermath-trans').innerHTML=renderTrans(getCard(getPrimary(selectedAfterEmotions)));go('s-aftermath-insight');}
+
+const altsBank={
+nightmare:[
+  {icon:'🏃🏾‍♀️',tag:'physical',tc:'tag-p',title:'Move for 10 minutes — outside if possible',desc:"Not a workout. Just movement. Walk around the block, do something with your body. This is the most effective thing you can do right now."},
+  {icon:'📝',tag:'mental',tc:'tag-m',title:'Brain dump — get it all out',desc:"Write down everything that's sitting on you. Every single thing. Don't organise it. Just get it out of your head."},
+  {icon:'✅',tag:'mental',tc:'tag-m',title:'Do one small thing you've been avoiding',desc:"The sense of completion gives a real dopamine hit. Pick the smallest thing on your list and do just that one thing."},
+  {icon:'🛁',tag:'physical',tc:'tag-p',title:'Do something just for you',desc:"A bath, a face mask, a hot drink you actually enjoy. Something that feels like genuine care."},
+  {icon:'📵',tag:'mental',tc:'tag-m',title:'Phone down for 15 minutes',desc:"Not scrolling, not watching. Set it face down, set a timer, and give your brain fifteen minutes of actual quiet."},
+  {icon:'🗣️',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Even a 60-second voice note. Say it out loud to someone who gets it. No one available? Bex has a session recorded just for this.",bex:true}
+],
+wound:[
+  {icon:'🌬️',tag:'physical',tc:'tag-p',title:'Box breathing — 4 counts in, hold, out, hold',desc:"This directly calms your nervous system. Not woo — it's physiology. Try the breathwork screen, or just do it right now."},
+  {icon:'🚿',tag:'physical',tc:'tag-p',title:'Cold water on your face or wrists',desc:"This triggers the dive reflex and physically lowers your heart rate. Sounds strange, actually works."},
+  {icon:'🎵',tag:'mental',tc:'tag-m',title:'Put on a song that shifts your energy',desc:"Not background music — a song you actually feel. Something that changes the energy in the room."},
+  {icon:'🚶🏻‍♀️',tag:'physical',tc:'tag-p',title:'Get outside even for 5 minutes',desc:"Change your physical environment. Fresh air and movement shift the state."},
+  {icon:'📝',tag:'mental',tc:'tag-m',title:'Write down everything in your head',desc:"Your brain is holding too much. Get it all out so it can stop managing."},
+  {icon:'📱',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Even just a voice note saying you're having a nightmare of an evening. Being heard takes the edge off.",bex:true}
+],
+angry:[
+  {icon:'✍🏽',tag:'mental',tc:'tag-m',title:'Write the unsent message',desc:"Write exactly what you want to say to whoever pissed you off. Everything. Then don't send it. Just getting it out is often enough."},
+  {icon:'🥊',tag:'physical',tc:'tag-p',title:'Do something physical with force',desc:"Walk fast, do ten burpees, punch a pillow. Anger needs to move. Give it somewhere to go."},
+  {icon:'🗣️',tag:'mental',tc:'tag-m',title:'Say it out loud — to yourself',desc:"Go somewhere private and just say it. What actually happened, how you actually feel. Your body needs to hear it expressed."},
+  {icon:'🏃🏽‍♀️',tag:'physical',tc:'tag-p',title:'Walk fast for 10 minutes',desc:"Vigorous movement discharges adrenaline better than anything else. This is exactly what anger needs."},
+  {icon:'📓',tag:'mental',tc:'tag-m',title:'Write exactly what happened',desc:"Name it. What was said, what was done, what you needed instead. Getting it out of your head and onto paper."},
+  {icon:'📞',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Not to analyse it to death — just to say it out loud to someone who'll hear you. No one feels right? Bex has a session for this.",bex:true}
+],
+bored:[
+  {icon:'🎧',tag:'mental',tc:'tag-m',title:'Put on something you're genuinely into',desc:"A podcast, a show you love, a playlist that actually makes you feel something. Full attention."},
+  {icon:'🚶🏾‍♀️',tag:'physical',tc:'tag-p',title:'Change your physical environment',desc:"Go to a different room. Go outside. Even moving from the sofa to a chair can shift the pattern."},
+  {icon:'🎨',tag:'mental',tc:'tag-m',title:'Do something with your hands',desc:"Tidy one drawer, do your nails, make something, rearrange something. Hands-on activity satisfies the restlessness differently."},
+  {icon:'📱',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Not scroll social media — actually message someone and start a real conversation. Connection beats boredom eating every time.",bex:true},
+  {icon:'📓',tag:'mental',tc:'tag-m',title:'Write what you actually want to do tonight',desc:"If food wasn't the answer, what would be? Even writing the question starts to shift it."},
+  {icon:'🎵',tag:'physical',tc:'tag-p',title:'Put music on and move',desc:"Not exercise — just dancing around the kitchen, moving your body to something you actually like."}
+],
+tired:[
+  {icon:'😴',tag:'physical',tc:'tag-p',title:'Actual rest — not screen rest',desc:"Ten minutes lying down with no phone. Not scrolling, not watching. Just stopping."},
+  {icon:'🛁',tag:'physical',tc:'tag-p',title:'Do something just for you',desc:"A bath, a face mask, a hot drink. Something that feels like care — because that's what you're actually asking for."},
+  {icon:'🧘🏼‍♀️',tag:'physical',tc:'tag-p',title:'Legs up the wall for 5 minutes',desc:"Lie on the floor, put your legs up against the wall. This calms the nervous system fast. Simple and it works."},
+  {icon:'🌬️',tag:'physical',tc:'tag-p',title:'Three slow breaths right now',desc:"Not a whole session. Just three slow, deliberate breaths. In for 4, hold, out for 4. That's enough to shift the state slightly."},
+  {icon:'📵',tag:'mental',tc:'tag-m',title:'Phone down, eyes closed, 10 minutes',desc:"Set a timer. No guilt. Your brain needs actual downtime more than it needs anything in that kitchen."},
+  {icon:'📱',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Not to fix anything — just to have someone there. No one around? Bex has a short session for exactly this moment.",bex:true}
+],
+shit:[
+  {icon:'🚶🏻‍♀️',tag:'physical',tc:'tag-p',title:'Get outside, even for 5 minutes',desc:"Not to exercise. Just to be somewhere that isn't the room you're spiralling in. Fresh air and movement shift mood."},
+  {icon:'📓',tag:'mental',tc:'tag-m',title:'Write three things that are actually true about you',desc:"Not affirmations. Real things. Things you've done, handled, survived. You have evidence. Use it."},
+  {icon:'🎵',tag:'mental',tc:'tag-m',title:'Put on a song that makes you feel like yourself',desc:"Not sad music that keeps you in the feeling — something that reminds you of who you are when you're not in this moment."},
+  {icon:'📞',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Someone who makes you feel like yourself. Not to talk about this necessarily — just to be reminded of who you actually are.",bex:true},
+  {icon:'🏃🏾‍♀️',tag:'physical',tc:'tag-p',title:'Move your body',desc:"A walk, a dance around the kitchen, anything. Movement and mood are linked. Even five minutes shifts something."},
+  {icon:'✍🏾',tag:'mental',tc:'tag-m',title:'Write what you would say to a friend',desc:"If she was feeling exactly this — what would you say to her? Write that. Then read it back."}
+],
+lonely:[
+  {icon:'🎙️',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"A voice note is low-pressure and quick. Even 60 seconds. Don't overthink it — just send it. No one feels right? Bex has a session just for the lonely moments.",bex:true},
+  {icon:'📱',tag:'connection',tc:'tag-c',title:'Text someone — even just to check in on them',desc:"Sometimes connection is easier when it's about them, not you. A simple 'how are you doing?' often leads to exactly the conversation you needed.",bex:true},
+  {icon:'📓',tag:'mental',tc:'tag-m',title:'Write about what you actually need right now',desc:"'What I really need right now is...' and just finish the sentence. Sometimes naming it — even to yourself — takes the edge off."},
+  {icon:'🚶🏿‍♀️',tag:'physical',tc:'tag-p',title:'Go somewhere other people are — even briefly',desc:"A coffee shop, a walk where you pass people, even a shop. Proximity to humans (even strangers) can ease the flatness."},
+  {icon:'🎵',tag:'mental',tc:'tag-m',title:'Do something that makes you feel like yourself',desc:"Something that belongs to you — music, a show you love, something creative. Reconnect to your own identity even briefly."},
+  {icon:'✍🏻',tag:'mental',tc:'tag-m',title:'Write what you wish someone knew right now',desc:"Get it out of your head and onto paper. Even just a few sentences. It's witnessed, even if only by you."}
+],
+hormones:[
+  {icon:'🌬️',tag:'physical',tc:'tag-p',title:'Breathwork for hormone-related anxiety',desc:"Your nervous system is genuinely more reactive right now. Slow breathing directly calms it. Three minutes, slow and deliberate."},
+  {icon:'🛁',tag:'physical',tc:'tag-p',title:'Something warm and physically soothing',desc:"Hot bath, heat pad, warm drink. Your body is craving comfort and warmth — give it that in a form that doesn't come with a guilt spiral."},
+  {icon:'🚶🏾‍♀️',tag:'physical',tc:'tag-p',title:'Gentle movement — not a workout',desc:"A slow walk, some gentle stretching. This helps with the physical restlessness and the mood dip without depleting you further."},
+  {icon:'📓',tag:'mental',tc:'tag-m',title:'Write down what your body actually needs',desc:"Rest? Warmth? Quiet? Company? Often when you name the real need, the food craving loses some of its grip."},
+  {icon:'📱',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Tell someone honestly how you're feeling this week. Being heard helps. Bex also has a session specifically for this window.",bex:true},
+  {icon:'😴',tag:'physical',tc:'tag-p',title:'Early night — genuinely',desc:"Your body is working hard right now. Sleep is the most powerful thing you can give it. Not a sacrifice — a strategy."}
+],
+unknown:[
+  {icon:'⏱️',tag:'mental',tc:'tag-m',title:'Set a 10 minute timer and do nothing',desc:"Not scrolling, not watching. Just sit with the discomfort. Research shows most cravings peak and fade in under 20 minutes."},
+  {icon:'🚶🏽‍♀️',tag:'physical',tc:'tag-p',title:'Walk — outside if you can',desc:"When you don't know what you feel, movement is almost always the answer. It processes the energy and often the feeling becomes clearer after."},
+  {icon:'📝',tag:'mental',tc:'tag-m',title:'Finish this sentence: "Right now I feel..."',desc:"Just write. Don't think. Whatever comes out, comes out. You don't need to understand it — just express it."},
+  {icon:'🌬️',tag:'physical',tc:'tag-p',title:'Three slow breaths — just start here',desc:"When you don't know what else to do, this is always the place to start. Three breaths, then three more."},
+  {icon:'📱',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Even if you don't know what to say. Even a 'I don't know what's going on with me tonight' is a real thing to say to someone you trust.",bex:true},
+  {icon:'🚿',tag:'physical',tc:'tag-p',title:'Change your physical state',desc:"Cold water on your face, a shower, go outside for 2 minutes. Changing your physical state breaks the mental loop."}
+],
+spinning:[
+  {icon:'📝',tag:'mental',tc:'tag-m',title:'Brain dump — everything out of your head',desc:"Every single thing. Work, kids, money, relationships — all of it. Get it on paper. Your brain can stop holding it once it's written down."},
+  {icon:'✅',tag:'mental',tc:'tag-m',title:'Pick ONE thing and do just that',desc:"Not the whole list. One thing. The completion gives your brain the relief it's looking for — and it's real, not temporary."},
+  {icon:'🌬️',tag:'physical',tc:'tag-p',title:'Breathwork to slow the spin',desc:"When everything is racing, your body is in a stress response. Breathing is the fastest direct route out of it."},
+  {icon:'📵',tag:'mental',tc:'tag-m',title:'Put your phone down for 15 minutes',desc:"The scroll often adds to the overwhelm without you realising. Face down, timer set. Fifteen minutes of actual quiet."},
+  {icon:'🚶🏻‍♀️',tag:'physical',tc:'tag-p',title:'Get outside even briefly',desc:"A change of environment shifts the mental state. Even 5 minutes outside breaks the spin more effectively than you expect."},
+  {icon:'📞',tag:'connection',tc:'tag-c',title:'Reach out to your person',desc:"Sometimes saying it out loud to someone — even just listing what's spinning — takes the weight off immediately.",bex:true}
+]};
+
+function buildAlts(){
+  const primary=getPrimary(selectedEmotions);
+  renderAlts(primary,'alts-list','commit-btn');
+  go('s-alts');
+}
+
+function renderAlts(emotion,containerId,btnId){
+  const bank=altsBank[emotion]||altsBank.unknown;
+  const shuffled=[...bank].sort(()=>Math.random()-0.5).slice(0,4);
+  let html='';
+  shuffled.forEach(alt=>{
+    const extra=alt.bex?`<div class="no-one"><strong>No one feels right?</strong> That's okay. Bex has a voice session recorded just for this — tap the button below.</div>`:'';
+    html+=`<div class="alt-card" onclick="selectAlt(this,'${btnId||''}')"><div class="alt-icon">${alt.icon}</div><div><div class="alt-tag ${alt.tc}">${alt.tag}</div><div class="alt-title">${alt.title}</div><div class="alt-desc">${alt.desc}</div>${extra}</div></div>`;
+  });
+  // Add Bex voice option at bottom if any connection alt shown
+  html+=`<div class="alt-card" onclick="openAudio()" style="background:var(--dark);border:none"><div class="alt-icon">🎙️</div><div><div class="alt-tag" style="background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.8)">bex's voice</div><div class="alt-title" style="color:var(--white)">Hear Bex's voice</div><div class="alt-desc" style="color:rgba(255,255,255,0.65)">Breathwork, tapping, or a short talk ~ straight from Bex to you</div></div></div>`;
+  if(containerId)document.getElementById(containerId).innerHTML=html;
+  return html;
+}
+
+function selectAlt(el,btnId){
+  el.closest('.scroll').querySelectorAll('.alt-card').forEach(c=>c.classList.remove('selected'));
+  if(!el.onclick.toString().includes('openAudio')){el.classList.add('selected');}
+  if(btnId){const btn=document.getElementById(btnId);if(btn)btn.disabled=false;}
+}
+
+const conflictInsights={
+  deserve:{title:'"I deserve this" is your brain justifying relief.',body:"You do deserve something. But do you deserve to feel guilty in ten minutes? What you actually deserve is to feel good about yourself — tonight and tomorrow morning. That's not in the cupboard."},
+  ruined:{title:"One imperfect moment hasn't ruined anything.",body:"This is the f*** it spiral talking. \"I've already ruined it\" is a thought, not a fact. Nothing is ruined. One decision, right now, is all this is. The next choice you make is what actually matters."},
+  control:{title:"The thought about the food is louder than the hunger.",body:"When food is on your mind and you can't shift it, that's the habit loop running. Your brain has learned that thinking about food leads to eating it. You can break that pattern — but only by choosing differently enough times. This is one of those times."},
+  justonce:{title:'"Just this once" is never just this once.',body:"You know this. You've been here before. \"Just this once\" is the story your brain tells to get what it wants in the short term. The you who wakes up tomorrow is the one who decides whether it was worth it."},
+  numb:{title:"You want to switch off — and food is the fastest off button you know.",body:"That need to just stop thinking, stop feeling, get some relief — that's real. And food does work briefly. But there are other ways to get that same relief that don't leave you feeling worse afterwards."}
+};
+
+function selectVoice(el,voice){
+  document.querySelectorAll('#voice-chips .voice-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');selectedVoice=voice;
+  document.getElementById('conflict-btn').disabled=false;
+  const ins=conflictInsights[voice]||conflictInsights.numb;
+  document.getElementById('conflict-insight').innerHTML=`<div class="trans-card"><div class="trans-badge">💡 What's really going on</div><div class="trans-title">${ins.title}</div><div class="trans-needs" style="margin-top:8px">${ins.body}</div></div>`;
+  document.getElementById('conflict-alts').innerHTML=renderAlts(getPrimary(selectedEmotions)||'unknown',null,null);
+}
+
+let currentEntry={};
+
+function saveEntry(type,taId,shareId,btnId){
+  const text=document.getElementById(taId).value.trim();
+  if(!text){const el=document.getElementById(taId);el.style.borderColor='var(--raspberry)';el.placeholder='Write something — even just a few words. This one matters.';el.focus();return;}
+  const now=new Date();
+  currentEntry={id:Date.now(),date:now.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}),time:now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),type,emotions:type==='aftermath'?selectedAfterEmotions.join(', '):selectedEmotions.join(', '),reflection:text};
+  const existing=JSON.parse((() => { try { return localStorage.getItem('bex_journal')||'[]');
+  existing.unshift(currentEntry);if(existing.length>50)existing.pop();
+  localStorage.setItem('bex_journal',JSON.stringify(existing));
+  const btn=document.getElementById(btnId);if(btn)btn.style.display='none';
+  const prompt=document.getElementById(shareId);if(prompt){prompt.style.display='block';prompt.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+
+function shareWithBex(taId){
+  const text=document.getElementById(taId)?.value||currentEntry.reflection||'';
+  const label=currentEntry.type==='surfed'?'Surfed the urge 🌊':'Reflected after 💭';
+  const eLine=currentEntry.emotions?`Feeling: ${currentEntry.emotions}\n`:'';
+  const body=`Hi Bex,\n\nI wanted to share something from the Surf the Urge tool.\n\n${label} ~ ${currentEntry.date} at ${currentEntry.time}\n${eLine}\n${text}\n\nSee you at check-in!`;
+  window.location.href=`mailto:YOUR_EMAIL_HERE?subject=${encodeURIComponent('Surf the Urge ~ '+currentEntry.date)}&body=${encodeURIComponent(body)}`;
+  setTimeout(()=>go('s-done'),600);
+}
+
+function loadJournal(){
+  const entries=JSON.parse((() => { try { return localStorage.getItem('bex_journal')||'[]');
+  const list=document.getElementById('journal-list'),count=document.getElementById('entry-count');
+  if(entries.length===0){list.innerHTML=`<div style="text-align:center;padding:28px 0;color:#ccc"><span style="font-size:36px;display:block;margin-bottom:10px">📓</span><p style="font-size:13px">Your reflections will appear here each time you use the tool.</p></div>`;count.textContent='';return;}
+  count.textContent=`${entries.length} saved`;
+  list.innerHTML=entries.map(e=>{
+    const icon=e.type==='surfed'?'🌊':'💭',label=e.type==='surfed'?'Surfed the urge':'Reflected after';
+    const tags=e.emotions?e.emotions.split(',').map(t=>`<span class="je-emotion-tag">${t.trim()}</span>`).join(''):'';
+    return`<div class="journal-entry"><div class="je-header"><span class="je-type">${icon} ${label}</span><span class="je-date">${e.date} ~ ${e.time}</span></div>${tags?`<div class="je-emotions">${tags}</div>`:''}<div class="je-text">"${e.reflection}"</div></div>`;
+  }).join('');
+}
+
+function showJournal(){go('s-done');}
+function openAudio(){document.getElementById('audio-modal').classList.add('open');}
+function closeAudio(){document.getElementById('audio-modal').classList.remove('open');}
+document.getElementById('audio-modal').addEventListener('click',function(e){if(e.target===this)closeAudio();});
+</script>
+</body>
+</html>
